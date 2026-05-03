@@ -1,0 +1,339 @@
+<Page x:Class="ArtGalleryManagement.Views.SalesView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d" 
+      d:DesignHeight="720" d:DesignWidth="1280"
+      Background="{StaticResource BackgroundBrush}"
+      Title="SalesView">
+
+    <Page.Resources>
+        <!-- Status Badge Styles -->
+        <Style x:Key="PaidBadgeStyle" TargetType="Border">
+            <Setter Property="Background" Value="#E8F5E9"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12,4"/>
+        </Style>
+
+        <Style x:Key="PendingBadgeStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFF3E0"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12,4"/>
+        </Style>
+
+        <Style x:Key="RefundedBadgeStyle" TargetType="Border">
+            <Setter Property="Background" Value="#FFEBEE"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="12,4"/>
+        </Style>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="80,50,80,80">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Page Header -->
+            <Grid Grid.Row="0" Margin="0,0,0,30">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel Grid.Column="0">
+                    <TextBlock Text="TRANSACTIONS"
+                              Style="{StaticResource LabelTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              Margin="0,0,0,15"/>
+                    <TextBlock Text="Sales &amp; Invoices"
+                              Style="{StaticResource LargeHeadingStyle}"/>
+                </StackPanel>
+
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Right">
+                    <Button x:Name="EditSaleButton"
+                           Content="✏️ EDIT"
+                           Style="{StaticResource SecondaryButtonStyle}"
+                           Padding="20,15"
+                           Margin="0,0,10,0"
+                           Click="EditSale_Click"/>
+                    <Button x:Name="DeleteSaleButton"
+                           Content="🗑️ DELETE"
+                           Style="{StaticResource SecondaryButtonStyle}"
+                           Padding="20,15"
+                           Margin="0,0,10,0"
+                           Click="DeleteSale_Click"/>
+                    <Button x:Name="CreateSaleButton"
+                           Content="+ CREATE SALE"
+                           Style="{StaticResource PrimaryButtonStyle}"
+                           Padding="35,15"
+                           Click="CreateSale_Click"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Search and Filter Bar -->
+            <Border Grid.Row="1" 
+                   Style="{StaticResource CardContainerStyle}"
+                   Padding="25,20"
+                   Margin="0,0,0,30">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Search Row -->
+                    <Grid Grid.Row="0" Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="200"/>
+                            <ColumnDefinition Width="20"/>
+                            <ColumnDefinition Width="200"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Search Box -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="SEARCH"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,8"/>
+                            <TextBox x:Name="SearchTextBox"
+                                    Style="{StaticResource SearchBoxStyle}"
+                                    Tag="Invoice No / Artwork Code / Customer"
+                                    TextChanged="SearchTextBox_TextChanged"/>
+                        </StackPanel>
+
+                        <!-- Date From -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="DATE FROM"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,8"/>
+                            <DatePicker x:Name="DateFromPicker"
+                                       FontFamily="{StaticResource BodyFont}"
+                                       FontSize="14"
+                                       Padding="12,10"
+                                       BorderBrush="{StaticResource GoldBrush}"
+                                       SelectedDateChanged="DateFilter_Changed"/>
+                        </StackPanel>
+
+                        <!-- Date To -->
+                        <StackPanel Grid.Column="4">
+                            <TextBlock Text="DATE TO"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,8"/>
+                            <DatePicker x:Name="DateToPicker"
+                                       FontFamily="{StaticResource BodyFont}"
+                                       FontSize="14"
+                                       Padding="12,10"
+                                       BorderBrush="{StaticResource GoldBrush}"
+                                       SelectedDateChanged="DateFilter_Changed"/>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Filter Row -->
+                    <StackPanel Grid.Row="1" Orientation="Horizontal">
+                        <TextBlock Text="PAYMENT STATUS:"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  VerticalAlignment="Center"
+                                  Margin="0,0,15,0"/>
+
+                        <Border x:Name="AllFilter" Style="{StaticResource FilterChipStyle}" 
+                               Background="{StaticResource GoldBrush}" MouseDown="StatusFilter_Click" Tag="All">
+                            <TextBlock Text="All" Foreground="{StaticResource CharcoalBrush}" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+
+                        <Border x:Name="CompletedFilter" Style="{StaticResource FilterChipStyle}" MouseDown="StatusFilter_Click" Tag="Completed">
+                            <TextBlock Text="Completed" Foreground="{StaticResource GoldBrush}" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+
+                        <Border x:Name="PendingFilter" Style="{StaticResource FilterChipStyle}" MouseDown="StatusFilter_Click" Tag="Pending">
+                            <TextBlock Text="Pending" Foreground="{StaticResource GoldBrush}" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+
+                        <Border x:Name="RefundedFilter" Style="{StaticResource FilterChipStyle}" MouseDown="StatusFilter_Click" Tag="Refunded">
+                            <TextBlock Text="Refunded" Foreground="{StaticResource GoldBrush}" FontSize="12" FontWeight="SemiBold"/>
+                        </Border>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Separator -->
+            <Border Grid.Row="2" Style="{StaticResource SeparatorLineStyle}"/>
+
+            <!-- Sales Data Grid -->
+            <Border Grid.Row="3" Style="{StaticResource CardContainerStyle}">
+                <DataGrid x:Name="SalesDataGrid"
+                         ItemsSource="{Binding FilteredSales}"
+                         AutoGenerateColumns="False"
+                         CanUserAddRows="False"
+                         CanUserDeleteRows="False"
+                         CanUserResizeRows="False"
+                         SelectionMode="Single"
+                         GridLinesVisibility="None"
+                         HeadersVisibility="Column"
+                         BorderThickness="0"
+                         Background="Transparent"
+                         RowBackground="Transparent"
+                         AlternatingRowBackground="#FAFAFA"
+                         FontFamily="{StaticResource BodyFont}"
+                         FontSize="13"
+                         RowHeight="60">
+
+                    <DataGrid.Resources>
+                        <!-- Header Style -->
+                        <Style TargetType="DataGridColumnHeader">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="Foreground" Value="{StaticResource GoldBrush}"/>
+                            <Setter Property="FontFamily" Value="{StaticResource BodyFont}"/>
+                            <Setter Property="FontSize" Value="11"/>
+                            <Setter Property="FontWeight" Value="SemiBold"/>
+                            <Setter Property="Padding" Value="15,12"/>
+                            <Setter Property="BorderThickness" Value="0,0,0,2"/>
+                            <Setter Property="BorderBrush" Value="{StaticResource GoldBrush}"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+                        </Style>
+
+                        <!-- Cell Style -->
+                        <Style TargetType="DataGridCell">
+                            <Setter Property="Background" Value="Transparent"/>
+                            <Setter Property="BorderThickness" Value="0"/>
+                            <Setter Property="Padding" Value="15,10"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="DataGridCell">
+                                        <Border Background="{TemplateBinding Background}" 
+                                               Padding="{TemplateBinding Padding}"
+                                               BorderThickness="0">
+                                            <ContentPresenter VerticalAlignment="Center"/>
+                                        </Border>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                            <Style.Triggers>
+                                <Trigger Property="IsSelected" Value="True">
+                                    <Setter Property="Background" Value="{StaticResource GoldTransparentBrush}"/>
+                                    <Setter Property="Foreground" Value="{StaticResource CharcoalBrush}"/>
+                                </Trigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.Resources>
+
+                    <DataGrid.Columns>
+                        <!-- Invoice No -->
+                        <DataGridTextColumn Header="INVOICE NO" Binding="{Binding InvoiceNo}" Width="120">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Foreground" Value="{StaticResource BurgundyBrush}"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <!-- Artwork Title -->
+                        <DataGridTextColumn Header="ARTWORK" Binding="{Binding ArtworkTitle}" Width="*" MinWidth="180">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="TextTrimming" Value="CharacterEllipsis"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <!-- Artist -->
+                        <DataGridTextColumn Header="ARTIST" Binding="{Binding Artist}" Width="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <!-- Customer -->
+                        <DataGridTextColumn Header="CUSTOMER" Binding="{Binding Customer}" Width="150">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource SecondaryTextBrush}"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <!-- Amount -->
+                        <DataGridTextColumn Header="AMOUNT" Binding="{Binding Amount, StringFormat='PKR {0:N0}'}" Width="140">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="FontWeight" Value="Bold"/>
+                                    <Setter Property="Foreground" Value="{StaticResource CharcoalBrush}"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+
+                        <!-- Payment Status -->
+                        <DataGridTemplateColumn Header="STATUS" Width="120">
+                            <DataGridTemplateColumn.CellTemplate>
+                                <DataTemplate>
+                                    <Border>
+                                        <Border.Style>
+                                            <Style TargetType="Border">
+                                                <Style.Triggers>
+                                                    <DataTrigger Binding="{Binding PaymentStatus}" Value="Paid">
+                                                        <Setter Property="Background" Value="#E8F5E9"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding PaymentStatus}" Value="Pending">
+                                                        <Setter Property="Background" Value="#FFF3E0"/>
+                                                    </DataTrigger>
+                                                    <DataTrigger Binding="{Binding PaymentStatus}" Value="Refunded">
+                                                        <Setter Property="Background" Value="#FFEBEE"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                                <Setter Property="CornerRadius" Value="12"/>
+                                                <Setter Property="Padding" Value="12,5"/>
+                                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                            </Style>
+                                        </Border.Style>
+                                        <TextBlock Text="{Binding PaymentStatus}" 
+                                                  FontSize="11" 
+                                                  FontWeight="SemiBold"
+                                                  TextAlignment="Center">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding PaymentStatus}" Value="Paid">
+                                                            <Setter Property="Foreground" Value="#2E7D32"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding PaymentStatus}" Value="Pending">
+                                                            <Setter Property="Foreground" Value="#F57C00"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding PaymentStatus}" Value="Refunded">
+                                                            <Setter Property="Foreground" Value="#C62828"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </Border>
+                                </DataTemplate>
+                            </DataGridTemplateColumn.CellTemplate>
+                        </DataGridTemplateColumn>
+
+                        <!-- Date -->
+                        <DataGridTextColumn Header="DATE" Binding="{Binding SaleDate, StringFormat=MM/dd/yyyy}" Width="110">
+                            <DataGridTextColumn.ElementStyle>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Foreground" Value="{StaticResource TertiaryTextBrush}"/>
+                                </Style>
+                            </DataGridTextColumn.ElementStyle>
+                        </DataGridTextColumn>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

@@ -1,0 +1,250 @@
+<Page x:Class="ArtGalleryManagement.Views.AboutView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d" 
+      d:DesignHeight="720" d:DesignWidth="1280"
+      Background="{StaticResource BackgroundBrush}"
+      Title="AboutView">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="80,50,80,80">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Page Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,40">
+                <TextBlock Text="DISCOVER OUR STORY"
+                          Style="{StaticResource LabelTextStyle}"
+                          Foreground="{StaticResource GoldBrush}"
+                          Margin="0,0,0,15"/>
+                <TextBlock Text="About Rangrez"
+                          Style="{StaticResource LargeHeadingStyle}"/>
+            </StackPanel>
+
+            <!-- Hero Image Section -->
+            <Border Grid.Row="1" 
+                   Height="400"
+                   CornerRadius="12"
+                   Margin="0,0,0,50">
+                <Border.Background>
+                    <LinearGradientBrush StartPoint="0,0" EndPoint="1,1">
+                        <GradientStop Color="#3C0F0F" Offset="0"/>
+                        <GradientStop Color="#5A1515" Offset="0.5"/>
+                        <GradientStop Color="#3C0F0F" Offset="1"/>
+                    </LinearGradientBrush>
+                </Border.Background>
+                <Grid>
+                    <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                        <TextBlock Text="RANGREZ ART GALLERY"
+                                  FontFamily="{StaticResource HeadingFont}"
+                                  FontSize="48"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  TextAlignment="Center"
+                                  Margin="0,0,0,15"/>
+                        <TextBlock Text="Preserving Heritage, Celebrating Creativity Since 1985"
+                                  Style="{StaticResource BodyTextStyle}"
+                                  FontSize="18"
+                                  Foreground="{StaticResource IvoryBrush}"
+                                  TextAlignment="Center"
+                                  Opacity="0.9"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- Our Story Section -->
+            <Grid Grid.Row="2" Margin="0,0,0,50">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="50"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" Style="{StaticResource CardContainerStyle}">
+                    <StackPanel>
+                        <TextBlock Text="OUR STORY"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  Margin="0,0,0,20"/>
+                        <TextBlock Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" LineHeight="28">
+                            Founded in 1985, Rangrez Art Gallery has been a beacon of artistic excellence for nearly four decades. Our name, derived from the ancient word for 'dyer' or 'colorist', reflects our commitment to showcasing the vibrant spectrum of human creativity.
+                            <LineBreak/><LineBreak/>
+                            What began as a modest exhibition space has blossomed into one of the region's most respected cultural institutions, housing over 5,000 artworks from renowned and emerging artists worldwide.
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" Style="{StaticResource CardContainerStyle}">
+                    <StackPanel>
+                        <TextBlock Text="OUR MISSION"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  Margin="0,0,0,20"/>
+                        <TextBlock Style="{StaticResource BodyTextStyle}" TextWrapping="Wrap" LineHeight="28">
+                            We are dedicated to making art accessible to all, fostering cultural dialogue, and supporting artists at every stage of their careers. Through curated exhibitions, educational programs, and community engagement, we strive to inspire creativity and enrich lives.
+                            <LineBreak/><LineBreak/>
+                            Our gallery serves as a bridge between tradition and innovation, showcasing classical masterpieces alongside contemporary works.
+                        </TextBlock>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Statistics Section -->
+            <Grid Grid.Row="3" Margin="0,0,0,50">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Border Grid.Column="0" 
+                       Style="{StaticResource CardContainerStyle}"
+                       Background="{StaticResource GoldTransparentBrush}"
+                       Margin="0,0,10,0">
+                    <StackPanel>
+                        <TextBlock Text="40+"
+                                  FontSize="48"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  TextAlignment="Center"
+                                  Margin="0,0,0,10"/>
+                        <TextBlock Text="YEARS OF EXCELLENCE"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource CharcoalBrush}"
+                                  TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="1" 
+                       Style="{StaticResource CardContainerStyle}"
+                       Background="{StaticResource GoldTransparentBrush}"
+                       Margin="10,0">
+                    <StackPanel>
+                        <TextBlock Text="5000+"
+                                  FontSize="48"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  TextAlignment="Center"
+                                  Margin="0,0,0,10"/>
+                        <TextBlock Text="ARTWORKS"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource CharcoalBrush}"
+                                  TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="2" 
+                       Style="{StaticResource CardContainerStyle}"
+                       Background="{StaticResource GoldTransparentBrush}"
+                       Margin="10,0">
+                    <StackPanel>
+                        <TextBlock Text="200+"
+                                  FontSize="48"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  TextAlignment="Center"
+                                  Margin="0,0,0,10"/>
+                        <TextBlock Text="ARTISTS REPRESENTED"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource CharcoalBrush}"
+                                  TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Column="3" 
+                       Style="{StaticResource CardContainerStyle}"
+                       Background="{StaticResource GoldTransparentBrush}"
+                       Margin="10,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="150K+"
+                                  FontSize="48"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  TextAlignment="Center"
+                                  Margin="0,0,0,10"/>
+                        <TextBlock Text="ANNUAL VISITORS"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource CharcoalBrush}"
+                                  TextAlignment="Center"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+
+            <!-- Values Section -->
+            <Border Grid.Row="4" Style="{StaticResource CardContainerStyle}">
+                <StackPanel>
+                    <TextBlock Text="OUR VALUES"
+                              Style="{StaticResource SectionTitleStyle}"
+                              Margin="0,0,0,30"/>
+
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <StackPanel Grid.Column="0" Margin="0,0,30,0">
+                            <TextBlock Text="🎨"
+                                      FontSize="36"
+                                      TextAlignment="Center"
+                                      Margin="0,0,0,15"/>
+                            <TextBlock Text="ARTISTIC EXCELLENCE"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      TextAlignment="Center"
+                                      Margin="0,0,0,15"/>
+                            <TextBlock Text="We maintain the highest standards in curation and presentation, ensuring every piece tells a compelling story."
+                                      Style="{StaticResource BodyTextStyle}"
+                                      TextWrapping="Wrap"
+                                      TextAlignment="Center"
+                                      LineHeight="24"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="1" Margin="15,0">
+                            <TextBlock Text="🤝"
+                                      FontSize="36"
+                                      TextAlignment="Center"
+                                      Margin="0,0,0,15"/>
+                            <TextBlock Text="COMMUNITY ENGAGEMENT"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      TextAlignment="Center"
+                                      Margin="0,0,0,15"/>
+                            <TextBlock Text="Art belongs to everyone. We foster inclusive spaces where diverse voices are heard and celebrated."
+                                      Style="{StaticResource BodyTextStyle}"
+                                      TextWrapping="Wrap"
+                                      TextAlignment="Center"
+                                      LineHeight="24"/>
+                        </StackPanel>
+
+                        <StackPanel Grid.Column="2" Margin="30,0,0,0">
+                            <TextBlock Text="💡"
+                                      FontSize="36"
+                                      TextAlignment="Center"
+                                      Margin="0,0,0,15"/>
+                            <TextBlock Text="INNOVATION"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      TextAlignment="Center"
+                                      Margin="0,0,0,15"/>
+                            <TextBlock Text="While honoring tradition, we embrace contemporary practices and technology to push artistic boundaries."
+                                      Style="{StaticResource BodyTextStyle}"
+                                      TextWrapping="Wrap"
+                                      TextAlignment="Center"
+                                      LineHeight="24"/>
+                        </StackPanel>
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </ScrollViewer>
+</Page>

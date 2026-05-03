@@ -1,0 +1,288 @@
+<Page x:Class="ArtGalleryManagement.Views.HomeView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      xmlns:controls="clr-namespace:ArtGalleryManagement.Controls"
+      mc:Ignorable="d" 
+      d:DesignHeight="720" d:DesignWidth="1280"
+      Background="{StaticResource BackgroundBrush}"
+      Title="HomeView"
+      Loaded="Page_Loaded">
+
+    <Page.Resources>
+        <!-- Fade In Animation -->
+        <Storyboard x:Key="FadeInStoryboard">
+            <DoubleAnimation Storyboard.TargetName="HeroBanner"
+                           Storyboard.TargetProperty="Opacity"
+                           From="0" To="1"
+                           Duration="0:0:0.8"
+                           BeginTime="0:0:0.1">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            
+            <DoubleAnimation Storyboard.TargetName="NewArrivalSection"
+                           Storyboard.TargetProperty="Opacity"
+                           From="0" To="1"
+                           Duration="0:0:0.8"
+                           BeginTime="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            
+            <DoubleAnimation Storyboard.TargetName="ArtworksGrid"
+                           Storyboard.TargetProperty="Opacity"
+                           From="0" To="1"
+                           Duration="0:0:0.8"
+                           BeginTime="0:0:0.5">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+
+            <!-- Slide up animations -->
+            <DoubleAnimation Storyboard.TargetName="HeroBannerTranslate"
+                           Storyboard.TargetProperty="Y"
+                           From="30" To="0"
+                           Duration="0:0:0.8"
+                           BeginTime="0:0:0.1">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            
+            <DoubleAnimation Storyboard.TargetName="NewArrivalTranslate"
+                           Storyboard.TargetProperty="Y"
+                           From="30" To="0"
+                           Duration="0:0:0.8"
+                           BeginTime="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            
+            <DoubleAnimation Storyboard.TargetName="ArtworksTranslate"
+                           Storyboard.TargetProperty="Y"
+                           From="30" To="0"
+                           Duration="0:0:0.8"
+                           BeginTime="0:0:0.5">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </Page.Resources>
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                  HorizontalScrollBarVisibility="Disabled">
+        <StackPanel>
+            <!-- Hero Banner Section -->
+            <Grid x:Name="HeroBanner" 
+                  Height="400"
+                  Background="{StaticResource BurgundyBrush}"
+                  Margin="0,0,0,80"
+                  Opacity="0">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="HeroBannerTranslate" Y="30"/>
+                </Grid.RenderTransform>
+                
+                <StackPanel VerticalAlignment="Center"
+                           HorizontalAlignment="Center">
+                    <TextBlock Text="WELCOME TO"
+                              Style="{StaticResource LabelTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              TextAlignment="Center"
+                              Margin="0,0,0,15"/>
+                    
+                    <TextBlock Text="RANGREZ ART GALLERY"
+                              FontFamily="{StaticResource HeadingFont}"
+                              FontSize="60"
+                              FontWeight="Light"
+                              Foreground="{StaticResource IvoryBrush}"
+                              TextAlignment="Center"
+                              Margin="0,0,0,20"/>
+                    
+                    <TextBlock Text="Discover extraordinary artworks from renowned and emerging artists"
+                              Style="{StaticResource BodyTextStyle}"
+                              Foreground="{StaticResource IvoryBrush}"
+                              TextAlignment="Center"
+                              MaxWidth="600"
+                              TextWrapping="Wrap"/>
+                </StackPanel>
+            </Grid>
+
+            <!-- Dashboard Stats Section -->
+            <Border Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource BorderBrush}"
+                    BorderThickness="0,1"
+                    Margin="0,-40,0,40"
+                    Padding="80,40">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Total Artists -->
+                    <StackPanel Grid.Column="0" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding TotalArtists}"
+                                  FontFamily="{StaticResource HeadingFont}"
+                                  FontSize="42"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  HorizontalAlignment="Center"/>
+                        <TextBlock Text="ARTISTS"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  HorizontalAlignment="Center"
+                                  Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Total Artworks -->
+                    <StackPanel Grid.Column="1" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding TotalArtworks}"
+                                  FontFamily="{StaticResource HeadingFont}"
+                                  FontSize="42"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  HorizontalAlignment="Center"/>
+                        <TextBlock Text="ARTWORKS"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  HorizontalAlignment="Center"
+                                  Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Available -->
+                    <StackPanel Grid.Column="2" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding AvailableArtworks}"
+                                  FontFamily="{StaticResource HeadingFont}"
+                                  FontSize="42"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  HorizontalAlignment="Center"/>
+                        <TextBlock Text="AVAILABLE"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  HorizontalAlignment="Center"
+                                  Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Sold -->
+                    <StackPanel Grid.Column="3" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding SoldArtworks}"
+                                  FontFamily="{StaticResource HeadingFont}"
+                                  FontSize="42"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  HorizontalAlignment="Center"/>
+                        <TextBlock Text="SOLD"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  HorizontalAlignment="Center"
+                                  Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Customers -->
+                    <StackPanel Grid.Column="4" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding TotalCustomers}"
+                                  FontFamily="{StaticResource HeadingFont}"
+                                  FontSize="42"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  HorizontalAlignment="Center"/>
+                        <TextBlock Text="CUSTOMERS"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  HorizontalAlignment="Center"
+                                  Margin="0,5,0,0"/>
+                    </StackPanel>
+
+                    <!-- Revenue -->
+                    <StackPanel Grid.Column="5" HorizontalAlignment="Center">
+                        <TextBlock Text="{Binding TotalRevenueFormatted}"
+                                  FontFamily="{StaticResource HeadingFont}"
+                                  FontSize="42"
+                                  FontWeight="Bold"
+                                  Foreground="{StaticResource BurgundyBrush}"
+                                  HorizontalAlignment="Center"/>
+                        <TextBlock Text="REVENUE"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  HorizontalAlignment="Center"
+                                  Margin="0,5,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- New Arrival Section -->
+            <StackPanel x:Name="NewArrivalSection"
+                       Margin="80,0,80,50"
+                       Opacity="0">
+                <StackPanel.RenderTransform>
+                    <TranslateTransform x:Name="NewArrivalTranslate" Y="30"/>
+                </StackPanel.RenderTransform>
+                
+                <!-- Section Header -->
+                <StackPanel HorizontalAlignment="Center"
+                           Margin="0,0,0,60">
+                    <TextBlock Text="EXPLORE NEW ARRIVAL"
+                              Style="{StaticResource LabelTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              TextAlignment="Center"
+                              Margin="0,0,0,15"/>
+                    
+                    <TextBlock Text="New Arrival"
+                              Style="{StaticResource LargeHeadingStyle}"
+                              TextAlignment="Center"/>
+                </StackPanel>
+
+                <!-- Separator Line -->
+                <Border Style="{StaticResource SeparatorLineStyle}"
+                       MaxWidth="800"/>
+            </StackPanel>
+
+            <!-- Artworks Grid -->
+            <Grid x:Name="ArtworksGrid"
+                  Margin="80,0,80,100"
+                  Opacity="0">
+                <Grid.RenderTransform>
+                    <TranslateTransform x:Name="ArtworksTranslate" Y="30"/>
+                </Grid.RenderTransform>
+                
+                <ItemsControl ItemsSource="{Binding NewArrivals}"
+                             HorizontalAlignment="Center">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel HorizontalAlignment="Center"
+                                      Orientation="Horizontal"/>
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <controls:ArtworkCard Artwork="{Binding}"
+                                                 Margin="15"
+                                                 ArtworkClicked="ArtworkCard_Clicked"/>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+
+            <!-- View All Button -->
+            <StackPanel HorizontalAlignment="Center"
+                       Margin="0,0,0,100">
+                <Button Content="VIEW ALL ARTWORKS"
+                       Style="{StaticResource SecondaryButtonStyle}"
+                       Click="ViewAllButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</Page>

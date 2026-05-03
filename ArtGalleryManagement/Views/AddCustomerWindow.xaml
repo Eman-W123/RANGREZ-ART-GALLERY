@@ -1,0 +1,189 @@
+<Window x:Class="ArtGalleryManagement.Views.AddCustomerWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d"
+        Title="Add Customer" 
+        Height="700" 
+        Width="550"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
+
+    <Border CornerRadius="12" Background="{StaticResource CardBackgroundBrush}">
+        <Border.Effect>
+            <DropShadowEffect Color="#000000" Direction="0" ShadowDepth="0" BlurRadius="30" Opacity="0.3"/>
+        </Border.Effect>
+
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <!-- Header -->
+            <Border Grid.Row="0" 
+                   Background="{StaticResource BurgundyBrush}" 
+                   CornerRadius="12,12,0,0"
+                   Padding="30,25">
+                <Grid>
+                    <TextBlock Text="ADD NEW CUSTOMER"
+                              Style="{StaticResource HeaderTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              VerticalAlignment="Center"/>
+                    <Button Content="✕"
+                           HorizontalAlignment="Right"
+                           Background="Transparent"
+                           Foreground="{StaticResource GoldBrush}"
+                           BorderThickness="0"
+                           FontSize="20"
+                           FontWeight="Bold"
+                           Padding="10"
+                           Cursor="Hand"
+                           Click="Cancel_Click"/>
+                </Grid>
+            </Border>
+
+            <!-- Form Content -->
+            <ScrollViewer Grid.Row="1" 
+                         VerticalScrollBarVisibility="Auto"
+                         Padding="30,25">
+                <StackPanel>
+                    <!-- Name -->
+                    <TextBlock Text="CUSTOMER NAME *"
+                              Style="{StaticResource LabelTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="NameTextBox"
+                            Style="{StaticResource SearchBoxStyle}"
+                            Margin="0,0,0,20"/>
+
+                    <!-- Email -->
+                    <TextBlock Text="EMAIL ADDRESS *"
+                              Style="{StaticResource LabelTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="EmailTextBox"
+                            Style="{StaticResource SearchBoxStyle}"
+                            Margin="0,0,0,20"/>
+
+                    <!-- Phone -->
+                    <TextBlock Text="PHONE NUMBER *"
+                              Style="{StaticResource LabelTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="PhoneTextBox"
+                            Style="{StaticResource SearchBoxStyle}"
+                            Margin="0,0,0,20"/>
+
+                    <!-- Address -->
+                    <TextBlock Text="ADDRESS"
+                              Style="{StaticResource LabelTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="AddressTextBox"
+                            Style="{StaticResource SearchBoxStyle}"
+                            Margin="0,0,0,20"/>
+
+                    <!-- City and Country Row -->
+                    <Grid Margin="0,0,0,20">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="15"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- City -->
+                        <StackPanel Grid.Column="0">
+                            <TextBlock Text="CITY *"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,8"/>
+                            <TextBox x:Name="CityTextBox"
+                                    Style="{StaticResource SearchBoxStyle}"/>
+                        </StackPanel>
+
+                        <!-- Country -->
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="COUNTRY *"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,8"/>
+                            <ComboBox x:Name="CountryComboBox"
+                                     Style="{StaticResource {x:Type ComboBox}}"
+                                     Height="45"
+                                     Padding="15,0"
+                                     FontFamily="{StaticResource BodyFont}"
+                                     FontSize="14"
+                                     BorderBrush="{StaticResource GoldBrush}"
+                                     BorderThickness="1">
+                                <ComboBoxItem Content="USA" IsSelected="True"/>
+                                <ComboBoxItem Content="UK"/>
+                                <ComboBoxItem Content="Canada"/>
+                                <ComboBoxItem Content="Australia"/>
+                                <ComboBoxItem Content="France"/>
+                                <ComboBoxItem Content="Germany"/>
+                                <ComboBoxItem Content="Italy"/>
+                                <ComboBoxItem Content="Spain"/>
+                                <ComboBoxItem Content="Brazil"/>
+                                <ComboBoxItem Content="Japan"/>
+                                <ComboBoxItem Content="China"/>
+                                <ComboBoxItem Content="India"/>
+                                <ComboBoxItem Content="UAE"/>
+                                <ComboBoxItem Content="Singapore"/>
+                                <ComboBoxItem Content="Other"/>
+                            </ComboBox>
+                        </StackPanel>
+                    </Grid>
+
+                    <!-- Notes -->
+                    <TextBlock Text="NOTES (OPTIONAL)"
+                              Style="{StaticResource LabelTextStyle}"
+                              Foreground="{StaticResource GoldBrush}"
+                              Margin="0,0,0,8"/>
+                    <TextBox x:Name="NotesTextBox"
+                            MinHeight="80"
+                            MaxHeight="120"
+                            TextWrapping="Wrap"
+                            AcceptsReturn="True"
+                            VerticalScrollBarVisibility="Auto"
+                            Padding="15,12"
+                            BorderBrush="{StaticResource GoldBrush}"
+                            BorderThickness="1"
+                            FontFamily="{StaticResource BodyFont}"
+                            FontSize="14"/>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Footer Buttons -->
+            <Border Grid.Row="2" 
+                   BorderBrush="{StaticResource GoldBrush}"
+                   BorderThickness="0,1,0,0"
+                   Padding="30,20">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="15"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button Grid.Column="0"
+                           Content="CANCEL"
+                           Style="{StaticResource SecondaryButtonStyle}"
+                           Padding="0,15"
+                           Click="Cancel_Click"/>
+
+                    <Button Grid.Column="2"
+                           Content="ADD CUSTOMER"
+                           Style="{StaticResource PrimaryButtonStyle}"
+                           Padding="0,15"
+                           Click="AddCustomer_Click"/>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</Window>

@@ -1,0 +1,233 @@
+<UserControl x:Class="ArtGalleryManagement.Controls.ArtworkCard"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="380">
+    
+    <UserControl.Resources>
+        <Storyboard x:Key="HoverIn">
+            <DoubleAnimation Storyboard.TargetName="CardScale"
+                           Storyboard.TargetProperty="ScaleX"
+                           To="1.03"
+                           Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="CardScale"
+                           Storyboard.TargetProperty="ScaleY"
+                           To="1.03"
+                           Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="CardShadow"
+                           Storyboard.TargetProperty="BlurRadius"
+                           To="20"
+                           Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="CardShadow"
+                           Storyboard.TargetProperty="Opacity"
+                           To="0.5"
+                           Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+        
+        <Storyboard x:Key="HoverOut">
+            <DoubleAnimation Storyboard.TargetName="CardScale"
+                           Storyboard.TargetProperty="ScaleX"
+                           To="1.0"
+                           Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="CardScale"
+                           Storyboard.TargetProperty="ScaleY"
+                           To="1.0"
+                           Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="CardShadow"
+                           Storyboard.TargetProperty="BlurRadius"
+                           To="12"
+                           Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+            <DoubleAnimation Storyboard.TargetName="CardShadow"
+                           Storyboard.TargetProperty="Opacity"
+                           To="0.2"
+                           Duration="0:0:0.3">
+                <DoubleAnimation.EasingFunction>
+                    <CubicEase EasingMode="EaseOut"/>
+                </DoubleAnimation.EasingFunction>
+            </DoubleAnimation>
+        </Storyboard>
+    </UserControl.Resources>
+
+    <Grid Background="Transparent"
+          MouseEnter="Card_MouseEnter"
+          MouseLeave="Card_MouseLeave"
+          MouseLeftButtonDown="Card_Click"
+          Cursor="Hand">
+        
+        <Grid.RenderTransform>
+            <ScaleTransform x:Name="CardScale" 
+                          ScaleX="1.0" 
+                          ScaleY="1.0"
+                          CenterX="190"
+                          CenterY="225"/>
+        </Grid.RenderTransform>
+
+        <Border Background="White"
+                CornerRadius="0"
+                Padding="0">
+            
+            <Border.Effect>
+                <DropShadowEffect x:Name="CardShadow"
+                                Color="#000000"
+                                Direction="270"
+                                ShadowDepth="4"
+                                BlurRadius="12"
+                                Opacity="0.2"/>
+            </Border.Effect>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Image Container -->
+                <Border Grid.Row="0"
+                        CornerRadius="12"
+                        Background="#F5F5F5"
+                        Width="350"
+                        Height="350"
+                        Margin="15">
+                    
+                    <Grid>
+                        <!-- Artwork Image -->
+                        <Border CornerRadius="12"
+                                ClipToBounds="True">
+                            <Image x:Name="ArtworkImage"
+                                  Stretch="Uniform"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center">
+                                <Image.Style>
+                                    <Style TargetType="Image">
+                                        <Style.Triggers>
+                                            <DataTrigger Binding="{Binding ImagePath}" Value="{x:Null}">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                            <DataTrigger Binding="{Binding ImagePath}" Value="">
+                                                <Setter Property="Visibility" Value="Collapsed"/>
+                                            </DataTrigger>
+                                        </Style.Triggers>
+                                    </Style>
+                                </Image.Style>
+                            </Image>
+                        </Border>
+
+                        <!-- Placeholder Icon/Text for missing images -->
+                        <TextBlock Text="No Image"
+                                  FontFamily="Segoe UI"
+                                  FontSize="14"
+                                  Foreground="#CCCCCC"
+                                  HorizontalAlignment="Center"
+                                  VerticalAlignment="Center">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Setter Property="Visibility" Value="Collapsed"/>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding ImagePath}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding ImagePath}" Value="">
+                                            <Setter Property="Visibility" Value="Visible"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                    </Grid>
+                </Border>
+
+                <!-- Info Container -->
+                <StackPanel Grid.Row="1"
+                           Margin="15,0,15,20"
+                           HorizontalAlignment="Center">
+                    
+                    <!-- Artwork Title -->
+                    <TextBlock x:Name="TitleText"
+                              FontFamily="Georgia"
+                              FontSize="18"
+                              FontWeight="SemiBold"
+                              Foreground="#222222"
+                              TextAlignment="Center"
+                              TextTrimming="CharacterEllipsis"
+                              Margin="0,0,0,8"/>
+
+                    <!-- Artist Name -->
+                    <TextBlock x:Name="ArtistText"
+                              FontFamily="Georgia"
+                              FontSize="14"
+                              FontWeight="Normal"
+                              FontStyle="Italic"
+                              Foreground="#666666"
+                              TextAlignment="Center"
+                              TextTrimming="CharacterEllipsis"
+                              Margin="0,0,0,8"/>
+
+                    <!-- Size & Code -->
+                    <StackPanel Orientation="Horizontal"
+                               HorizontalAlignment="Center">
+                        <TextBlock x:Name="SizeText"
+                                  FontFamily="Segoe UI"
+                                  FontSize="12"
+                                  Foreground="#999999"
+                                  TextAlignment="Center"/>
+                        
+                        <TextBlock Text=" • "
+                                  FontFamily="Segoe UI"
+                                  FontSize="12"
+                                  Foreground="#CCCCCC"
+                                  Margin="4,0">
+                            <TextBlock.Style>
+                                <Style TargetType="TextBlock">
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding Code}" Value="{x:Null}">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding Code}" Value="">
+                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </TextBlock.Style>
+                        </TextBlock>
+                        
+                        <TextBlock x:Name="CodeText"
+                                  FontFamily="Segoe UI"
+                                  FontSize="12"
+                                  Foreground="#999999"
+                                  TextAlignment="Center"/>
+                    </StackPanel>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,148 @@
+<Page x:Class="ArtGalleryManagement.Views.ContactView"
+      xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+      xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+      xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+      xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+      mc:Ignorable="d" 
+      d:DesignHeight="720" d:DesignWidth="1280"
+      Background="{StaticResource BackgroundBrush}"
+      Title="ContactView">
+
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+        <Grid Margin="80,50,80,80">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Page Header -->
+            <StackPanel Grid.Row="0" Margin="0,0,0,30">
+                <TextBlock Text="GET IN TOUCH"
+                          Style="{StaticResource LabelTextStyle}"
+                          Foreground="{StaticResource GoldBrush}"
+                          Margin="0,0,0,15"/>
+                <TextBlock Text="Contact Us"
+                          Style="{StaticResource LargeHeadingStyle}"/>
+            </StackPanel>
+
+            <!-- Separator -->
+            <Border Grid.Row="1" Style="{StaticResource SeparatorLineStyle}"/>
+
+            <!-- Contact Content -->
+            <Grid Grid.Row="2">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1.2*"/>
+                </Grid.ColumnDefinitions>
+
+                <!-- Contact Information -->
+                <Border Grid.Column="0" Style="{StaticResource CardContainerStyle}" Margin="0,0,15,0" VerticalAlignment="Top">
+                    <StackPanel>
+                        <TextBlock Text="Gallery Information"
+                                  Style="{StaticResource SectionTitleStyle}"
+                                  FontSize="24"
+                                  Margin="0,0,0,30"/>
+
+                        <!-- Location -->
+                        <StackPanel Margin="0,0,0,25">
+                            <TextBlock Text="📍 LOCATION"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="Rangrez Art Gallery"
+                                      Style="{StaticResource BodyTextStyle}"
+                                      Margin="0,0,0,0"/>
+                            <TextBlock Text="123 Gallery Street, Arts District"
+                                      Style="{StaticResource BodyTextStyle}"
+                                      Margin="0,0,0,0"/>
+                            <TextBlock Text="Gulberg, Lahore 54000"
+                                      Style="{StaticResource BodyTextStyle}"/>
+                        </StackPanel>
+
+                        <!-- Phone -->
+                        <StackPanel Margin="0,0,0,25">
+                            <TextBlock Text="📞 PHONE"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="+1 (555) 123-4567"
+                                      Style="{StaticResource BodyTextStyle}"/>
+                        </StackPanel>
+
+                        <!-- Email -->
+                        <StackPanel Margin="0,0,0,25">
+                            <TextBlock Text="📧 EMAIL"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="info@rangrezartgallery.com"
+                                      Style="{StaticResource BodyTextStyle}"/>
+                        </StackPanel>
+
+                        <!-- Hours -->
+                        <StackPanel>
+                            <TextBlock Text="🕐 GALLERY HOURS"
+                                      Style="{StaticResource LabelTextStyle}"
+                                      Foreground="{StaticResource GoldBrush}"
+                                      Margin="0,0,0,10"/>
+                            <TextBlock Text="Monday - Friday: 10:00 AM - 6:00 PM"
+                                      Style="{StaticResource BodyTextStyle}"
+                                      Margin="0,0,0,5"/>
+                            <TextBlock Text="Saturday: 11:00 AM - 5:00 PM"
+                                      Style="{StaticResource BodyTextStyle}"
+                                      Margin="0,0,0,5"/>
+                            <TextBlock Text="Sunday: Closed"
+                                      Style="{StaticResource BodyTextStyle}"/>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Contact Form -->
+                <Border Grid.Column="1" Style="{StaticResource CardContainerStyle}" Margin="15,0,0,0">
+                    <StackPanel>
+                        <TextBlock Text="Send Us a Message"
+                                  Style="{StaticResource SectionTitleStyle}"
+                                  FontSize="24"
+                                  Margin="0,0,0,30"/>
+
+                        <!-- Name Field -->
+                        <TextBlock Text="YOUR NAME"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  Margin="0,0,0,8"/>
+                        <TextBox Style="{StaticResource SearchBoxStyle}" Margin="0,0,0,20"/>
+
+                        <!-- Email Field -->
+                        <TextBlock Text="EMAIL ADDRESS"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  Margin="0,0,0,8"/>
+                        <TextBox Style="{StaticResource SearchBoxStyle}" Margin="0,0,0,20"/>
+
+                        <!-- Subject Field -->
+                        <TextBlock Text="SUBJECT"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  Margin="0,0,0,8"/>
+                        <TextBox Style="{StaticResource SearchBoxStyle}" Margin="0,0,0,20"/>
+
+                        <!-- Message Field -->
+                        <TextBlock Text="MESSAGE"
+                                  Style="{StaticResource LabelTextStyle}"
+                                  Foreground="{StaticResource GoldBrush}"
+                                  Margin="0,0,0,8"/>
+                        <TextBox Style="{StaticResource SearchBoxStyle}" 
+                                Height="120" 
+                                TextWrapping="Wrap" 
+                                AcceptsReturn="True"
+                                VerticalScrollBarVisibility="Auto"
+                                Margin="0,0,0,30"/>
+
+                        <Button Content="SEND MESSAGE" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left"/>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Grid>
+    </ScrollViewer>
+</Page>
